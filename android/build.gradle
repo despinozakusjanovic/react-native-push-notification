@@ -16,16 +16,10 @@ def safeExtGet(prop, fallback) {
 }
 
 android {
-<<<<<<< Updated upstream
-    compileSdkVersion safeExtGet('compileSdkVersion', 28)
-    buildToolsVersion safeExtGet('buildToolsVersion', '28.0.3')
-
-=======
     // Sincronizado con Booster (SDK 34+)
     compileSdkVersion safeExtGet('compileSdkVersion', 34)
     namespace "com.dieam.reactnativepushnotification"
     
->>>>>>> Stashed changes
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
