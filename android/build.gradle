@@ -1,19 +1,11 @@
 buildscript {
     repositories {
-        mavenCentral()
         google()
-        jcenter()
+        mavenCentral()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:3.2.0'
-    }
-}
-
-allprojects {
-    repositories {
-        mavenCentral()
-        google()
-        jcenter()
+        // Versión actualizada para Gradle moderno
+        classpath 'com.android.tools.build:gradle:8.2.1'
     }
 }
 
@@ -24,23 +16,28 @@ def safeExtGet(prop, fallback) {
 }
 
 android {
+<<<<<<< Updated upstream
     compileSdkVersion safeExtGet('compileSdkVersion', 28)
     buildToolsVersion safeExtGet('buildToolsVersion', '28.0.3')
 
+=======
+    // Sincronizado con Booster (SDK 34+)
+    compileSdkVersion safeExtGet('compileSdkVersion', 34)
+    namespace "com.dieam.reactnativepushnotification"
+    
+>>>>>>> Stashed changes
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
 
     defaultConfig {
-        minSdkVersion safeExtGet('minSdkVersion', 16)
-        targetSdkVersion safeExtGet('targetSdkVersion', 28)
+        minSdkVersion safeExtGet('minSdkVersion', 23)
+        targetSdkVersion safeExtGet('targetSdkVersion', 34)
         versionCode 1
         versionName "1.0"
-        ndk {
-            abiFilters "armeabi-v7a", "x86"
-        }
     }
+    
     buildTypes {
         release {
             minifyEnabled false
@@ -50,15 +47,18 @@ android {
 }
 
 dependencies {
-    // Use either AndroidX library names or old/support library names based on major version of support lib
-    def supportLibVersion = safeExtGet('supportLibVersion', '27.1.1')
-    def supportLibMajorVersion = supportLibVersion.split('\\.')[0] as int
-    def appCompatLibName =  (supportLibMajorVersion < 20) ? "androidx.appcompat:appcompat" : "com.android.support:appcompat-v7"
-
     implementation fileTree(dir: 'libs', include: ['*.jar'])
-    testImplementation 'junit:junit:4.12'
-    implementation "$appCompatLibName:$supportLibVersion"
-    implementation 'com.facebook.react:react-native:+'
+    
+    // FORZAMOS ANDROIDX (Esto elimina los duplicados)
+    implementation "androidx.appcompat:appcompat:1.6.1"
+    implementation "androidx.core:core:1.12.0"
+    
+    implementation 'com.facebook.react:react-android'
     implementation 'me.leolin:ShortcutBadger:1.1.22@aar'
-    implementation "com.google.firebase:firebase-messaging:${safeExtGet('firebaseMessagingVersion', '21.1.0')}"
+    
+    // Firebase Messaging moderno
+    def firebaseVersion = safeExtGet('firebaseMessagingVersion', '23.4.0')
+    implementation "com.google.firebase:firebase-messaging:$firebaseVersion"
+    
+    testImplementation 'junit:junit:4.13.2'
 }
